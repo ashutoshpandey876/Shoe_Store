@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./BackendShoes
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./BackendShoes:/app
+
+  frontend:
+    build: ./FrontendShoes
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend

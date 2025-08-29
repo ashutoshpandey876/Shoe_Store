@@ -1,0 +1,19 @@
+<div class="container mt-5" style="max-width: 400px;">
+  <h2 class="text-center mb-4">Register</h2>
+
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+  <form (submit)="register(); $event.preventDefault()">
+    <div class="mb-3">
+      <label class="form-label">Username</label>
+      <input type="text" class="form-control" [(ngModel)]="username" name="username" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Password</label>
+      <input type="password" class="form-control" [(ngModel)]="password" name="password" required>
+    </div>
+
+    <button class="btn btn-success w-100">Register</button>
+  </form>
+</div>
